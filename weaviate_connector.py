@@ -17,7 +17,8 @@ def connect() -> weaviate.WeaviateClient:
     host = os.environ.get('WEAVIATE_HOST', 'localhost')
     port = int(os.environ.get('WEAVIATE_PORT', '8080'))
     api_key = os.environ.get('WEAVIATE_API_KEY', '<api-key>')
-    client = weaviate.connect_to_local(host=host, port=port)
+    auth = Auth.api_key(api_key) if api_key and api_key != '<api-key>' else None
+    client = weaviate.connect_to_local(host=host, port=port, auth_credentials=auth)
     return client
 
 
