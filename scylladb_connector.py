@@ -2,8 +2,7 @@
 
 import os
 
-from cassandra.cluster import Session
-from scylla_driver import Cluster
+from cassandra.cluster import Cluster, Session
 
 
 def connect() -> Session:
