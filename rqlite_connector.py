@@ -17,9 +17,16 @@ def connect() -> str:
     return f"http://{host}:{port}"
 
 
-def query(url: str, sql: str) -> dict:
-    """Execute a SQL query against rqlite."""
-    response = requests.post(f"{url}/db/query", json=[[sql]])
+def query(url: str, sql: str, timeout: float = 30.0) -> dict:
+    """Execute a SQL query against rqlite.
+
+    Args:
+        url: Base URL returned by connect().
+        sql: SQL statement to execute.
+        timeout: Request timeout in seconds (default: 30).
+    """
+    response = requests.post(f"{url}/db/query", json=[[sql]], timeout=timeout)
+    response.raise_for_status()
     return response.json()
 
 
