@@ -9,7 +9,12 @@ from surrealdb import Surreal
 def connect() -> Surreal:
     """Connect to SurrealDB and return the client.
 
-    Uses asyncio internally since the SurrealDB Python client is async.
+    The SurrealDB Python client is async. This function runs the connection
+    handshake on a dedicated event loop and stashes that loop on the returned
+    client (as ``_connector_loop``) so callers can run subsequent async
+    operations on the *same* loop the client is bound to. Using a different
+    loop (e.g. a fresh ``asyncio.run()``) can raise "attached to a different
+    loop" errors.
 
     Environment variables:
         SURREALDB_URL: SurrealDB WebSocket URL (default: ws://localhost:8000/rpc)
@@ -19,7 +24,7 @@ def connect() -> Surreal:
         SURREALDB_DATABASE: Database to use
 
     Returns:
-        A connected SurrealDB client.
+        A connected SurrealDB client with a ``_connector_loop`` attribute.
     """
     url = os.environ.get("SURREALDB_URL", "ws://localhost:8000/rpc")
     username = os.environ.get("SURREALDB_USERNAME", "<username>")
@@ -36,18 +41,24 @@ def connect() -> Surreal:
 
     loop = asyncio.new_event_loop()
     db = loop.run_until_complete(_connect())
+    # Bind the loop to the client so later async calls use the same loop.
+    db._connector_loop = loop
     return db
 
 
 if __name__ == "__main__":
     try:
         db = connect()
+        loop = db._connector_loop
 
         async def _query():
             result = await db.query("INFO FOR DB")
             print(f"SurrealDB connected. Info: {result}")
             await db.close()
 
-        asyncio.run(_query())
+        try:
+            loop.run_until_complete(_query())
+        finally:
+            loop.close()
     except Exception as e:
         print(f"Failed to connect to SurrealDB: {e}")
