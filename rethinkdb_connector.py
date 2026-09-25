@@ -29,13 +29,16 @@ def connect() -> Connection:
         user=username,
         password=password
     )
+    # Expose the driver instance that owns this connection so callers build
+    # query terms from the same instance rather than constructing a new one.
+    conn._rethinkdb = r
     return conn
 
 
 if __name__ == "__main__":
     try:
         conn = connect()
-        r = RethinkDB()
+        r = conn._rethinkdb
         result = r.db("rethinkdb").table("server_status").run(conn)
         print(f"RethinkDB connected. Server: {list(result)[0]['name']}")
         conn.close()
