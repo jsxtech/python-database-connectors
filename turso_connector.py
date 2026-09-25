@@ -18,10 +18,22 @@ def connect() -> dict:
     }
 
 
-def query(config: dict, sql: str) -> dict:
-    """Execute a SQL query against Turso."""
+def query(config: dict, sql: str, timeout: float = 30.0) -> dict:
+    """Execute a SQL query against Turso.
+
+    Args:
+        config: Configuration dict returned by connect().
+        sql: SQL statement to execute.
+        timeout: Request timeout in seconds (default: 30).
+    """
     headers = {"Authorization": f"Bearer {config['token']}"}
-    response = requests.post(config["url"], headers=headers, json={"statements": [sql]})
+    response = requests.post(
+        config["url"],
+        headers=headers,
+        json={"statements": [sql]},
+        timeout=timeout,
+    )
+    response.raise_for_status()
     return response.json()
 
 
