@@ -33,4 +33,4 @@ if __name__ == "__main__":
         response = db.show_system_properties()
         print(f"Kinetica connected. Version: {response['property_map']['version.gpudb_core_version']}")
     except Exception as e:
-        print(f"Failed to connect to Kinetica: {e}")
+        raise SystemExit(f"Failed to connect to Kinetica: {e}") from e
