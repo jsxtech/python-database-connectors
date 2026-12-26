@@ -29,4 +29,4 @@ if __name__ == "__main__":
         collections = client.get_collections()
         print(f"Qdrant connected. Collections: {collections}")
     except Exception as e:
-        print(f"Failed to connect to Qdrant: {e}")
+        raise SystemExit(f"Failed to connect to Qdrant: {e}") from e
