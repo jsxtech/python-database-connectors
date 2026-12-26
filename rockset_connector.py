@@ -25,4 +25,4 @@ if __name__ == "__main__":
         workspaces = client.Workspaces.list()
         print(f"Rockset connected. Workspaces: {[w.name for w in workspaces.data]}")
     except Exception as e:
-        print(f"Failed to connect to Rockset: {e}")
+        raise SystemExit(f"Failed to connect to Rockset: {e}") from e
