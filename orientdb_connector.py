@@ -33,4 +33,4 @@ if __name__ == "__main__":
         print(f"OrientDB connected. Client: {client}")
         client.db_close()
     except Exception as e:
-        print(f"Failed to connect to OrientDB: {e}")
+        raise SystemExit(f"Failed to connect to OrientDB: {e}") from e
