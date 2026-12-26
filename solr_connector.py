@@ -24,4 +24,4 @@ if __name__ == "__main__":
         solr = connect()
         print(f"Solr connected. Ping: {solr.ping()}")
     except Exception as e:
-        print(f"Failed to connect to Solr: {e}")
+        raise SystemExit(f"Failed to connect to Solr: {e}") from e
