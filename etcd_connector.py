@@ -29,4 +29,4 @@ if __name__ == "__main__":
         print(f"etcd version: {version}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to etcd: {e}")
+        raise SystemExit(f"Failed to connect to etcd: {e}") from e
