@@ -43,4 +43,4 @@ if __name__ == "__main__":
         result = query(config, "SELECT 1")
         print(f"Turso connected. Result: {result}")
     except Exception as e:
-        print(f"Error connecting to Turso: {e}")
+        raise SystemExit(f"Error connecting to Turso: {e}") from e
