@@ -32,4 +32,4 @@ if __name__ == "__main__":
         print(f"VoltDB connected. Status: {response.status}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to VoltDB: {e}")
+        raise SystemExit(f"Failed to connect to VoltDB: {e}") from e
