@@ -32,4 +32,4 @@ if __name__ == "__main__":
         print(f"Redis connected. Server info: {client.info('server')['redis_version']}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to Redis: {e}")
+        raise SystemExit(f"Failed to connect to Redis: {e}") from e
