@@ -35,4 +35,4 @@ if __name__ == "__main__":
         print(f"Stardog connected. Result: {result}")
         conn.close()
     except Exception as e:
-        print(f"Failed to connect to Stardog: {e}")
+        raise SystemExit(f"Failed to connect to Stardog: {e}") from e
