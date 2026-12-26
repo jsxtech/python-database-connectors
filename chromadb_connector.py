@@ -24,4 +24,4 @@ if __name__ == "__main__":
         collections = client.list_collections()
         print(f"ChromaDB connected. Collections: {collections}")
     except Exception as e:
-        print(f"Failed to connect to ChromaDB: {e}")
+        raise SystemExit(f"Failed to connect to ChromaDB: {e}") from e
