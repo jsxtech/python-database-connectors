@@ -37,4 +37,4 @@ if __name__ == "__main__":
         result = sf.query("SELECT Id, Name FROM Account LIMIT 1")
         print(f"Salesforce connected. Records: {result['totalSize']}")
     except Exception as e:
-        print(f"Failed to connect to Salesforce: {e}")
+        raise SystemExit(f"Failed to connect to Salesforce: {e}") from e
