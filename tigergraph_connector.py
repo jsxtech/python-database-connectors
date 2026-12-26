@@ -34,4 +34,4 @@ if __name__ == "__main__":
         version = conn.getVersion()
         print(f"TigerGraph version: {version}")
     except Exception as e:
-        print(f"Failed to connect to TigerGraph: {e}")
+        raise SystemExit(f"Failed to connect to TigerGraph: {e}") from e
