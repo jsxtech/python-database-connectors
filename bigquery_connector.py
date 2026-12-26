@@ -22,4 +22,4 @@ if __name__ == "__main__":
         result = client.query(query).result()
         print(f"BigQuery connected. Test query result: {list(result)}")
     except Exception as e:
-        print(f"Error connecting to BigQuery: {e}")
+        raise SystemExit(f"Error connecting to BigQuery: {e}") from e
