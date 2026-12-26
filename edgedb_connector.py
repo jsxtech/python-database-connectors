@@ -37,4 +37,4 @@ if __name__ == "__main__":
         print(f"EdgeDB version: {result[0]}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to EdgeDB: {e}")
+        raise SystemExit(f"Failed to connect to EdgeDB: {e}") from e
