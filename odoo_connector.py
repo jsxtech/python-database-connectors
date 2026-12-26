@@ -1,11 +1,13 @@
 """Odoo ERP connector using XML-RPC."""
 
+from __future__ import annotations
+
 import os
 import xmlrpc.client
-from typing import Dict, Any
+from typing import Any
 
 
-def connect() -> Dict[str, Any]:
+def connect() -> dict[str, Any]:
     """Connect to Odoo via XML-RPC and return a connection dict.
 
     Returns a dictionary with url, db, uid, password, and models proxy.
@@ -23,6 +25,8 @@ def connect() -> Dict[str, Any]:
 
     common = xmlrpc.client.ServerProxy(f"{url}/xmlrpc/2/common")
     uid = common.authenticate(db, username, password, {})
+    if not uid:
+        raise PermissionError("Odoo authentication failed")
 
     models = xmlrpc.client.ServerProxy(f"{url}/xmlrpc/2/object")
 
@@ -52,4 +56,4 @@ if __name__ == "__main__":
         )
         print(f"Sample partner: {partners}")
     except Exception as e:
-        print(f"Failed to connect to Odoo: {e}")
+        raise SystemExit(f"Failed to connect to Odoo: {e}") from e
