@@ -35,4 +35,4 @@ if __name__ == "__main__":
         print(f"IBM DB2 version: {server_info.DBMS_VER}")
         ibm_db.close(conn)
     except Exception as e:
-        print(f"Failed to connect to IBM DB2: {e}")
+        raise SystemExit(f"Failed to connect to IBM DB2: {e}") from e
