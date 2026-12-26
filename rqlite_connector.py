@@ -36,4 +36,4 @@ if __name__ == "__main__":
         result = query(url, "SELECT 1")
         print(f"rqlite connected. Result: {result}")
     except Exception as e:
-        print(f"Failed to connect to rqlite: {e}")
+        raise SystemExit(f"Failed to connect to rqlite: {e}") from e
