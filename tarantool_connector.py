@@ -35,4 +35,4 @@ if __name__ == "__main__":
         print(f"Tarantool version: {result[0]}")
         conn.close()
     except Exception as e:
-        print(f"Failed to connect to Tarantool: {e}")
+        raise SystemExit(f"Failed to connect to Tarantool: {e}") from e
