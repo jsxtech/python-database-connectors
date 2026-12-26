@@ -22,4 +22,4 @@ if __name__ == "__main__":
         tables = db.table_names()
         print(f"LanceDB connected. Tables: {tables}")
     except Exception as e:
-        print(f"Failed to connect to LanceDB: {e}")
+        raise SystemExit(f"Failed to connect to LanceDB: {e}") from e
