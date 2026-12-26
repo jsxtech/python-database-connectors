@@ -40,7 +40,8 @@ if __name__ == "__main__":
         conn = connect()
         r = conn._rethinkdb
         result = r.db("rethinkdb").table("server_status").run(conn)
-        print(f"RethinkDB connected. Server: {list(result)[0]['name']}")
+        server_name = next(iter(result), {}).get("name", "unknown")
+        print(f"RethinkDB connected. Server: {server_name}")
         conn.close()
     except Exception as e:
-        print(f"Failed to connect to RethinkDB: {e}")
+        raise SystemExit(f"Failed to connect to RethinkDB: {e}") from e
