@@ -24,4 +24,4 @@ if __name__ == "__main__":
         print(f"MongoDB connected. Databases: {client.list_database_names()}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to MongoDB: {e}")
+        raise SystemExit(f"Failed to connect to MongoDB: {e}") from e
