@@ -34,4 +34,4 @@ if __name__ == "__main__":
         print(f"Exasol version: {cursor.fetchone()[0]}")
         conn.close()
     except Exception as e:
-        print(f"Failed to connect to Exasol: {e}")
+        raise SystemExit(f"Failed to connect to Exasol: {e}") from e
