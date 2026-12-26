@@ -26,4 +26,4 @@ if __name__ == "__main__":
         print(f"Apache Ignite connected. Protocol version: {client.protocol_version}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to Apache Ignite: {e}")
+        raise SystemExit(f"Failed to connect to Apache Ignite: {e}") from e
