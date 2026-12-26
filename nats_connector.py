@@ -40,4 +40,4 @@ if __name__ == "__main__":
         finally:
             loop.close()
     except Exception as e:
-        print(f"Failed to connect to NATS: {e}")
+        raise SystemExit(f"Failed to connect to NATS: {e}") from e
