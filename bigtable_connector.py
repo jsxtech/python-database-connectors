@@ -27,4 +27,4 @@ if __name__ == "__main__":
         tables = instance.list_tables()
         print(f"Bigtable connected. Tables: {[t.table_id for t in tables]}")
     except Exception as e:
-        print(f"Error connecting to Bigtable: {e}")
+        raise SystemExit(f"Error connecting to Bigtable: {e}") from e
