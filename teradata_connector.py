@@ -33,4 +33,4 @@ if __name__ == "__main__":
         cursor.close()
         conn.close()
     except Exception as e:
-        print(f"Failed to connect to Teradata: {e}")
+        raise SystemExit(f"Failed to connect to Teradata: {e}") from e
