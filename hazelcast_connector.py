@@ -25,4 +25,4 @@ if __name__ == "__main__":
         print(f"Hazelcast connected. Cluster: {client.cluster_service}")
         client.shutdown()
     except Exception as e:
-        print(f"Failed to connect to Hazelcast: {e}")
+        raise SystemExit(f"Failed to connect to Hazelcast: {e}") from e
