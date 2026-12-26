@@ -36,4 +36,4 @@ if __name__ == "__main__":
         print(f"ClickHouse version: {result.result_rows[0][0]}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to ClickHouse: {e}")
+        raise SystemExit(f"Failed to connect to ClickHouse: {e}") from e
