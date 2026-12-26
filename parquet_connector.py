@@ -6,8 +6,8 @@ It reads Apache Parquet columnar data files from the local filesystem.
 
 import os
 
-import pyarrow.parquet as pq
 import pyarrow
+import pyarrow.parquet as pq
 
 
 def connect() -> pyarrow.Table:
@@ -29,4 +29,4 @@ if __name__ == "__main__":
         table = connect()
         print(f"Parquet file loaded. Schema: {table.schema}")
     except Exception as e:
-        print(f"Failed to read Parquet file: {e}")
+        raise SystemExit(f"Failed to read Parquet file: {e}") from e
