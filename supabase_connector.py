@@ -2,7 +2,7 @@
 
 import os
 
-from supabase import create_client, Client
+from supabase import Client, create_client
 
 
 def connect() -> Client:
@@ -24,4 +24,4 @@ if __name__ == "__main__":
         response = client.table("<table>").select("*").limit(1).execute()
         print(f"Supabase connected. Response: {response}")
     except Exception as e:
-        print(f"Error connecting to Supabase: {e}")
+        raise SystemExit(f"Error connecting to Supabase: {e}") from e
