@@ -26,4 +26,4 @@ if __name__ == "__main__":
         print(f"JanusGraph connected. Vertex count: {result}")
         connection.close()
     except Exception as e:
-        print(f"Failed to connect to JanusGraph: {e}")
+        raise SystemExit(f"Failed to connect to JanusGraph: {e}") from e

@@ -6,8 +6,8 @@ It reads Apache Arrow Feather (IPC) files from the local filesystem.
 
 import os
 
-import pyarrow.feather as feather
 import pyarrow
+from pyarrow import feather
 
 
 def connect() -> pyarrow.Table:
@@ -29,4 +29,4 @@ if __name__ == "__main__":
         table = connect()
         print(f"Feather file loaded. Schema: {table.schema}")
     except Exception as e:
-        print(f"Failed to read Feather file: {e}")
+        raise SystemExit(f"Failed to read Feather file: {e}") from e

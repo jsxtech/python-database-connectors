@@ -2,8 +2,8 @@
 
 import os
 
-from nebula3.gclient.net import ConnectionPool
 from nebula3.Config import Config
+from nebula3.gclient.net import ConnectionPool
 
 
 def connect() -> ConnectionPool:
@@ -34,4 +34,4 @@ if __name__ == "__main__":
         session.release()
         pool.close()
     except Exception as e:
-        print(f"Failed to connect to Nebula Graph: {e}")
+        raise SystemExit(f"Failed to connect to Nebula Graph: {e}") from e

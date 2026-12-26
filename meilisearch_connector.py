@@ -25,4 +25,4 @@ if __name__ == "__main__":
         health = client.health()
         print(f"Meilisearch connected. Health: {health}")
     except Exception as e:
-        print(f"Failed to connect to Meilisearch: {e}")
+        raise SystemExit(f"Failed to connect to Meilisearch: {e}") from e

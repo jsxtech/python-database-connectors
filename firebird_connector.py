@@ -35,4 +35,4 @@ if __name__ == "__main__":
         cursor.close()
         conn.close()
     except Exception as e:
-        print(f"Failed to connect to Firebird: {e}")
+        raise SystemExit(f"Failed to connect to Firebird: {e}") from e

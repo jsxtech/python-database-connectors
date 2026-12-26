@@ -2,7 +2,7 @@
 
 import os
 
-from kafka import KafkaProducer, KafkaConsumer
+from kafka import KafkaConsumer, KafkaProducer
 
 
 def connect() -> KafkaProducer:
@@ -53,4 +53,4 @@ if __name__ == "__main__":
         print(f"Kafka producer connected. Metrics: {producer.metrics()}")
         producer.close()
     except Exception as e:
-        print(f"Failed to connect to Kafka: {e}")
+        raise SystemExit(f"Failed to connect to Kafka: {e}") from e

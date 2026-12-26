@@ -26,4 +26,4 @@ if __name__ == "__main__":
         print(f"ScyllaDB version: {result.one()[0]}")
         session.shutdown()
     except Exception as e:
-        print(f"Failed to connect to ScyllaDB: {e}")
+        raise SystemExit(f"Failed to connect to ScyllaDB: {e}") from e

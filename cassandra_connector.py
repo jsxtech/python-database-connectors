@@ -2,8 +2,8 @@
 
 import os
 
-from cassandra.cluster import Cluster, Session
 from cassandra.auth import PlainTextAuthProvider
+from cassandra.cluster import Cluster, Session
 
 
 def connect() -> Session:
@@ -32,4 +32,4 @@ if __name__ == "__main__":
         print(f"Cassandra version: {result.one()[0]}")
         session.shutdown()
     except Exception as e:
-        print(f"Failed to connect to Cassandra: {e}")
+        raise SystemExit(f"Failed to connect to Cassandra: {e}") from e

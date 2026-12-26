@@ -27,4 +27,4 @@ if __name__ == "__main__":
         databases = client.list_databases()
         print(f"Timestream connected. Databases: {[db['DatabaseName'] for db in databases['Databases']]}")
     except Exception as e:
-        print(f"Error connecting to Timestream: {e}")
+        raise SystemExit(f"Error connecting to Timestream: {e}") from e

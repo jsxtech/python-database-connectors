@@ -25,4 +25,4 @@ if __name__ == "__main__":
         indexes = pc.list_indexes()
         print(f"Pinecone connected. Indexes: {[idx.name for idx in indexes]}")
     except Exception as e:
-        print(f"Failed to connect to Pinecone: {e}")
+        raise SystemExit(f"Failed to connect to Pinecone: {e}") from e

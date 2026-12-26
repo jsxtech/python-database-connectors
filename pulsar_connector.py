@@ -23,4 +23,4 @@ if __name__ == "__main__":
         print("Apache Pulsar connected.")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to Apache Pulsar: {e}")
+        raise SystemExit(f"Failed to connect to Apache Pulsar: {e}") from e

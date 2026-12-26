@@ -28,4 +28,4 @@ if __name__ == "__main__":
         print(f"Dgraph connected. Response: {res.json}")
         txn.discard()
     except Exception as e:
-        print(f"Failed to connect to Dgraph: {e}")
+        raise SystemExit(f"Failed to connect to Dgraph: {e}") from e

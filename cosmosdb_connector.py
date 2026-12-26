@@ -25,4 +25,4 @@ if __name__ == "__main__":
         databases = list(client.list_databases())
         print(f"Cosmos DB connected. Databases: {[db['id'] for db in databases]}")
     except Exception as e:
-        print(f"Error connecting to Cosmos DB: {e}")
+        raise SystemExit(f"Error connecting to Cosmos DB: {e}") from e

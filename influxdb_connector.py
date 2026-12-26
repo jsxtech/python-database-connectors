@@ -32,4 +32,4 @@ if __name__ == "__main__":
         print(f"InfluxDB status: {health.status}, version: {health.version}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to InfluxDB: {e}")
+        raise SystemExit(f"Failed to connect to InfluxDB: {e}") from e

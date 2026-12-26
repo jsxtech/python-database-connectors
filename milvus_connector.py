@@ -36,4 +36,4 @@ if __name__ == "__main__":
         print(f"Milvus connected (alias: {alias}). Collections: {utility.list_collections()}")
         connections.disconnect(alias)
     except Exception as e:
-        print(f"Failed to connect to Milvus: {e}")
+        raise SystemExit(f"Failed to connect to Milvus: {e}") from e

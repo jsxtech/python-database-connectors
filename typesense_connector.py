@@ -33,4 +33,4 @@ if __name__ == "__main__":
         health = client.operations.is_healthy()
         print(f"Typesense connected. Healthy: {health}")
     except Exception as e:
-        print(f"Failed to connect to Typesense: {e}")
+        raise SystemExit(f"Failed to connect to Typesense: {e}") from e

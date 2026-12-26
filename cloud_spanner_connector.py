@@ -27,4 +27,4 @@ if __name__ == "__main__":
             results = snapshot.execute_sql("SELECT 1")
             print(f"Cloud Spanner connected. Test query: {list(results)}")
     except Exception as e:
-        print(f"Error connecting to Cloud Spanner: {e}")
+        raise SystemExit(f"Error connecting to Cloud Spanner: {e}") from e

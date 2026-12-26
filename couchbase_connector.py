@@ -2,8 +2,8 @@
 
 import os
 
-from couchbase.cluster import Cluster
 from couchbase.auth import PasswordAuthenticator
+from couchbase.cluster import Cluster
 
 
 def connect() -> Cluster:
@@ -30,4 +30,4 @@ if __name__ == "__main__":
         bucket = cluster.bucket(bucket_name)
         print(f"Couchbase connected. Bucket: {bucket.name}")
     except Exception as e:
-        print(f"Failed to connect to Couchbase: {e}")
+        raise SystemExit(f"Failed to connect to Couchbase: {e}") from e

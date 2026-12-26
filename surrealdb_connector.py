@@ -61,4 +61,4 @@ if __name__ == "__main__":
         finally:
             loop.close()
     except Exception as e:
-        print(f"Failed to connect to SurrealDB: {e}")
+        raise SystemExit(f"Failed to connect to SurrealDB: {e}") from e

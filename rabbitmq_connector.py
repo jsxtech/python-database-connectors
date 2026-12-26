@@ -1,12 +1,13 @@
 """RabbitMQ connector using the pika library."""
 
+from __future__ import annotations
+
 import os
-from typing import Tuple
 
 import pika
 
 
-def connect() -> Tuple[pika.BlockingConnection, pika.adapters.blocking_connection.BlockingChannel]:
+def connect() -> tuple[pika.BlockingConnection, pika.adapters.blocking_connection.BlockingChannel]:
     """Connect to RabbitMQ and return the connection and channel.
 
     Environment Variables:
@@ -34,4 +35,4 @@ if __name__ == "__main__":
         print(f"RabbitMQ connected. Channel: {channel}")
         connection.close()
     except Exception as e:
-        print(f"Failed to connect to RabbitMQ: {e}")
+        raise SystemExit(f"Failed to connect to RabbitMQ: {e}") from e

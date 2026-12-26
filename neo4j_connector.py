@@ -2,7 +2,7 @@
 
 import os
 
-from neo4j import GraphDatabase, Driver
+from neo4j import Driver, GraphDatabase
 
 
 def connect() -> Driver:
@@ -28,4 +28,4 @@ if __name__ == "__main__":
             print(f"Neo4j version: {result.single()[0]}")
         driver.close()
     except Exception as e:
-        print(f"Failed to connect to Neo4j: {e}")
+        raise SystemExit(f"Failed to connect to Neo4j: {e}") from e

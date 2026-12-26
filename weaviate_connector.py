@@ -29,4 +29,4 @@ if __name__ == "__main__":
         print(f"Weaviate version: {meta['version']}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to Weaviate: {e}")
+        raise SystemExit(f"Failed to connect to Weaviate: {e}") from e

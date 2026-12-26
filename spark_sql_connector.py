@@ -28,4 +28,4 @@ if __name__ == "__main__":
         print(f"Spark version: {spark.version}")
         spark.stop()
     except Exception as e:
-        print(f"Failed to connect to Spark SQL: {e}")
+        raise SystemExit(f"Failed to connect to Spark SQL: {e}") from e

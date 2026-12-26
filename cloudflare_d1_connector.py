@@ -50,4 +50,4 @@ if __name__ == "__main__":
         result = query(config, "SELECT 1 as test")
         print(f"Cloudflare D1 connected. Result: {result}")
     except Exception as e:
-        print(f"Error connecting to Cloudflare D1: {e}")
+        raise SystemExit(f"Error connecting to Cloudflare D1: {e}") from e

@@ -35,4 +35,4 @@ if __name__ == "__main__":
         print(f"Dragonfly connected. Info: {client.info()}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to Dragonfly: {e}")
+        raise SystemExit(f"Failed to connect to Dragonfly: {e}") from e

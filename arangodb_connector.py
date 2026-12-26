@@ -30,4 +30,4 @@ if __name__ == "__main__":
         version = db.version()
         print(f"ArangoDB version: {version}")
     except Exception as e:
-        print(f"Failed to connect to ArangoDB: {e}")
+        raise SystemExit(f"Failed to connect to ArangoDB: {e}") from e

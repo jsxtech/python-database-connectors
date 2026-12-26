@@ -29,4 +29,4 @@ if __name__ == "__main__":
         g = connect()
         print(f"RDF Graph loaded. Triples: {len(g)}")
     except Exception as e:
-        print(f"Failed to read RDF file: {e}")
+        raise SystemExit(f"Failed to read RDF file: {e}") from e

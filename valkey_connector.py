@@ -35,4 +35,4 @@ if __name__ == "__main__":
         print(f"Valkey connected. Server info: {client.info('server')}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to Valkey: {e}")
+        raise SystemExit(f"Failed to connect to Valkey: {e}") from e

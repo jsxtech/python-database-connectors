@@ -25,4 +25,4 @@ if __name__ == "__main__":
         print(f"Neptune connected. Vertex count: {result}")
         client.close()
     except Exception as e:
-        print(f"Error connecting to Neptune: {e}")
+        raise SystemExit(f"Error connecting to Neptune: {e}") from e

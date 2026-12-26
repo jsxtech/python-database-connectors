@@ -26,4 +26,4 @@ if __name__ == "__main__":
         print(f"Gremlin connected. Vertex count: {result}")
         gremlin_client.close()
     except Exception as e:
-        print(f"Failed to connect to Gremlin server: {e}")
+        raise SystemExit(f"Failed to connect to Gremlin server: {e}") from e

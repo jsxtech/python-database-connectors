@@ -18,6 +18,8 @@ python postgresql_connector.py
 # etc.
 ```
 
+A caught connection or query error is written to stderr and exits with status 1.
+
 ## Configuration
 
 All connectors use **environment variables** for configuration. Each connector documents its expected variables in the `connect()` docstring.

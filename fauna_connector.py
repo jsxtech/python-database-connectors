@@ -22,4 +22,4 @@ if __name__ == "__main__":
         result = client.query(q.paginate(q.databases()))
         print(f"Fauna connected. Databases: {result}")
     except Exception as e:
-        print(f"Error connecting to Fauna: {e}")
+        raise SystemExit(f"Error connecting to Fauna: {e}") from e

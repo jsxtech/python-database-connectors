@@ -27,4 +27,4 @@ if __name__ == "__main__":
         print(f"Memcached connected. Test value: {result.decode()}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to Memcached: {e}")
+        raise SystemExit(f"Failed to connect to Memcached: {e}") from e

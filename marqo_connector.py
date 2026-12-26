@@ -24,4 +24,4 @@ if __name__ == "__main__":
         health = client.health()
         print(f"Marqo connected. Health: {health}")
     except Exception as e:
-        print(f"Failed to connect to Marqo: {e}")
+        raise SystemExit(f"Failed to connect to Marqo: {e}") from e

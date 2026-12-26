@@ -31,4 +31,4 @@ if __name__ == "__main__":
         print(f"HDF5 connected. Keys: {list(file.keys())}")
         file.close()
     except Exception as e:
-        print(f"Failed to read HDF5 file: {e}")
+        raise SystemExit(f"Failed to read HDF5 file: {e}") from e

@@ -27,4 +27,4 @@ if __name__ == "__main__":
         print(f"DuckDB version: {result[0]}")
         conn.close()
     except Exception as e:
-        print(f"Failed to connect to DuckDB: {e}")
+        raise SystemExit(f"Failed to connect to DuckDB: {e}") from e

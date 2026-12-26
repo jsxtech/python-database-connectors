@@ -26,4 +26,4 @@ if __name__ == "__main__":
         print(f"HBase connected. Tables: {tables}")
         conn.close()
     except Exception as e:
-        print(f"Failed to connect to HBase: {e}")
+        raise SystemExit(f"Failed to connect to HBase: {e}") from e

@@ -27,4 +27,4 @@ if __name__ == "__main__":
         tables = list(dynamodb.tables.all())
         print(f"DynamoDB connected. Tables: {[t.name for t in tables]}")
     except Exception as e:
-        print(f"Error connecting to DynamoDB: {e}")
+        raise SystemExit(f"Error connecting to DynamoDB: {e}") from e
