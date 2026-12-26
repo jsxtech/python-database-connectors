@@ -22,4 +22,4 @@ if __name__ == "__main__":
         tables = service.list_tables()
         print(f"Azure Table Storage connected. Tables: {[t.name for t in tables]}")
     except Exception as e:
-        print(f"Error connecting to Azure Table Storage: {e}")
+        raise SystemExit(f"Error connecting to Azure Table Storage: {e}") from e
