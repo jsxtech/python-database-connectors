@@ -31,4 +31,4 @@ if __name__ == "__main__":
         print(f"Elasticsearch version: {info['version']['number']}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to Elasticsearch: {e}")
+        raise SystemExit(f"Failed to connect to Elasticsearch: {e}") from e
