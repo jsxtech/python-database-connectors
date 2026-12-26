@@ -21,4 +21,4 @@ if __name__ == "__main__":
         collections = db.collections()
         print(f"Firestore connected. Collections: {[c.id for c in collections]}")
     except Exception as e:
-        print(f"Error connecting to Firestore: {e}")
+        raise SystemExit(f"Error connecting to Firestore: {e}") from e
