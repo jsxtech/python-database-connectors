@@ -36,4 +36,4 @@ if __name__ == "__main__":
         print(f"OpenSearch version: {info['version']['number']}")
         client.close()
     except Exception as e:
-        print(f"Failed to connect to OpenSearch: {e}")
+        raise SystemExit(f"Failed to connect to OpenSearch: {e}") from e
